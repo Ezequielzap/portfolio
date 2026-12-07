@@ -256,37 +256,6 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/Ezequielzap/cineflow-app',
   },
   {
-    id: 'chatflow',
-    category: 'fullstack',
-    categoryLabel: { es: 'Full-Stack · PWA', en: 'Full-Stack · PWA' },
-    year: '2026',
-    title: 'ChatFlow',
-    subtitle: {
-      es: 'Red social progresiva con analítica en MongoDB',
-      en: 'Progressive social network with MongoDB analytics',
-    },
-    description: {
-      es: 'Red social Full-Stack desplegada en producción (Vercel + Render) con autenticación JWT, carga de medios por streams en Cloudinary, comentarios paginados, panel administrativo y soporte PWA instalable.',
-      en: 'Production-deployed Full-Stack social network (Vercel + Render) featuring JWT auth, Cloudinary stream uploads, paginated comments, admin analytics, and installable PWA support.',
-    },
-    highlights: {
-      es: [
-        'JWT stateless con JwtAuthGuard, AdminGuard, @UsuarioActual e interceptor Bearer en Angular.',
-        'Subida multimedia con rollback en Cloudinary, likes atómicos ($addToSet/$pull) y edición HTTP 403.',
-        '3 Aggregation Pipelines en MongoDB Atlas alimentando gráficos Chart.js filtrables por fechas.',
-      ],
-      en: [
-        'Stateless JWT with JwtAuthGuard, AdminGuard, @UsuarioActual, and Angular Bearer interceptor.',
-        'Cloudinary stream uploads with rollback cleanup, atomic likes ($addToSet/$pull), and HTTP 403 edits.',
-        '3 MongoDB Atlas Aggregation Pipelines powering date-filtered Chart.js executive charts.',
-      ],
-    },
-    stack: ['Angular', 'TypeScript', 'NestJS', 'MongoDB', 'JWT', 'Chart.js', 'Cloudinary', 'PWA'],
-    surfaceImage: '/images/surface-obsidian.jpg',
-    liveUrl: 'https://chatflow-red-social.vercel.app/',
-    repoUrl: 'https://github.com/Ezequielzap/chatflow-red-social',
-  },
-  {
     id: 'atae',
     category: 'mobile',
     categoryLabel: { es: 'Mobile · Android', en: 'Mobile · Android' },
@@ -346,6 +315,37 @@ export const PROJECTS: ProjectItem[] = [
     surfaceImage: '/images/surface-slate.jpg',
     liveUrl: 'https://dataclean-gamma.vercel.app/',
     repoUrl: 'https://github.com/Ezequielzap/dataclean',
+  },
+  {
+    id: 'chatflow',
+    category: 'fullstack',
+    categoryLabel: { es: 'Full-Stack · PWA', en: 'Full-Stack · PWA' },
+    year: '2026',
+    title: 'ChatFlow',
+    subtitle: {
+      es: 'Red social progresiva con analítica en MongoDB',
+      en: 'Progressive social network with MongoDB analytics',
+    },
+    description: {
+      es: 'Red social Full-Stack desplegada en producción (Vercel + Render) con autenticación JWT, carga de medios por streams en Cloudinary, comentarios paginados, panel administrativo y soporte PWA instalable.',
+      en: 'Production-deployed Full-Stack social network (Vercel + Render) featuring JWT auth, Cloudinary stream uploads, paginated comments, admin analytics, and installable PWA support.',
+    },
+    highlights: {
+      es: [
+        'JWT stateless con JwtAuthGuard, AdminGuard, @UsuarioActual e interceptor Bearer en Angular.',
+        'Subida multimedia con rollback en Cloudinary, likes atómicos ($addToSet/$pull) y edición HTTP 403.',
+        '3 Aggregation Pipelines en MongoDB Atlas alimentando gráficos Chart.js filtrables por fechas.',
+      ],
+      en: [
+        'Stateless JWT with JwtAuthGuard, AdminGuard, @UsuarioActual, and Angular Bearer interceptor.',
+        'Cloudinary stream uploads with rollback cleanup, atomic likes ($addToSet/$pull), and HTTP 403 edits.',
+        '3 MongoDB Atlas Aggregation Pipelines powering date-filtered Chart.js executive charts.',
+      ],
+    },
+    stack: ['Angular', 'TypeScript', 'NestJS', 'MongoDB', 'JWT', 'Chart.js', 'Cloudinary', 'PWA'],
+    surfaceImage: '/images/surface-obsidian.jpg',
+    liveUrl: 'https://chatflow-red-social.vercel.app/',
+    repoUrl: 'https://github.com/Ezequielzap/chatflow-red-social',
   },
 ];
 
