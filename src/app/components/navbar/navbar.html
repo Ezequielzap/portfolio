@@ -1,0 +1,88 @@
+<header class="nav-wrapper">
+  <nav class="nav-pill" aria-label="Primary navigation">
+    <a href="#top" class="brand" (click)="closeMenu()">
+      <span class="brand-mark font-display">EZ</span>
+      <span class="brand-text font-mono">{{ brand }}</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#proyectos">{{ copy.projects[state.lang()] }}</a>
+      <a href="#stack">{{ copy.stack[state.lang()] }}</a>
+      <a href="#sobre-mi">{{ copy.about[state.lang()] }}</a>
+      <a href="#contacto" class="nav-cta">{{ copy.contact[state.lang()] }}</a>
+    </div>
+
+    <div class="nav-controls">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          [class.active]="state.lang() === 'es'"
+          (click)="state.setLang('es')"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          [class.active]="state.lang() === 'en'"
+          (click)="state.setLang('en')"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="state.toggleTheme()"
+        [attr.aria-label]="state.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      >
+        @if (state.theme() === 'dark') {
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        } @else {
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn mobile-toggle"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation menu"
+      >
+        @if (!menuOpen()) {
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        } @else {
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        }
+      </button>
+    </div>
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="mobile-drawer">
+      <a href="#proyectos" (click)="closeMenu()">{{ copy.projects[state.lang()] }}</a>
+      <a href="#stack" (click)="closeMenu()">{{ copy.stack[state.lang()] }}</a>
+      <a href="#sobre-mi" (click)="closeMenu()">{{ copy.about[state.lang()] }}</a>
+      <a href="#contacto" (click)="closeMenu()">{{ copy.contact[state.lang()] }}</a>
+    </div>
+  }
+</header>

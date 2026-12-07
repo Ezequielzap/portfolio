@@ -1,0 +1,427 @@
+<div class="studio-backdrop" aria-hidden="true"></div>
+<div class="studio-grid" aria-hidden="true"></div>
+
+<app-navbar />
+
+<main id="top" class="page-main">
+  <!-- HERO (100% VIEWPORT COMPLETO) -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill anim-rise delay-1">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ copy.hero.status[state.lang()] }}</span>
+        </div>
+
+        <h1 class="hero-title font-display anim-rise delay-2">
+          {{ copy.hero.headlinePrefix[state.lang()] }}
+          <span class="hero-italic font-serif-italic anim-accent delay-3">
+            {{ copy.hero.headlineAccent[state.lang()] }}
+          </span>
+        </h1>
+
+        <p class="hero-bio anim-rise delay-4">
+          {{ copy.hero.bio[state.lang()] }}
+        </p>
+
+        <div class="hero-actions anim-rise delay-5">
+          <a href="#proyectos" class="btn-primary">
+            <span>{{ copy.hero.ctaProjects[state.lang()] }}</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </a>
+
+          <a [href]="state.activeCvUrl()" download class="btn-cv">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span>{{ copy.hero.ctaCv[state.lang()] }}</span>
+          </a>
+
+          <a [href]="state.alternateCvUrl()" download class="alt-cv-link font-mono">
+            {{ copy.hero.ctaOtherCv[state.lang()] }}
+          </a>
+        </div>
+
+        <div class="hero-socials anim-rise delay-6">
+          <a [href]="profile.github" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+          </a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+            </svg>
+          </a>
+          <a [href]="'mailto:' + profile.email" class="social-circle" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+          <span class="social-divider"></span>
+          <span class="social-meta font-mono">{{ profile.email }}</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CODE CARD -->
+      <aside class="hero-card-wrap anim-rise delay-3">
+        <div class="code-card">
+          <div class="code-card-header">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="code-filename font-mono">
+              {{ state.lang() === 'es' ? 'perfil.ts' : 'profile.ts' }}
+            </span>
+            <span class="code-badge font-mono">TS</span>
+          </div>
+
+          <pre class="code-body font-mono"><code><span class="kw">const</span> <span class="var">profile</span> = &#123;
+  <span class="key">name</span>: <span class="str">"Ezequiel Hernán Zapata"</span>,
+  <span class="key">degree</span>: <span class="str">"{{ state.lang() === 'es' ? 'TUP · UTN-FRA (2026)' : 'UTN-FRA Tech Degree (2026)' }}"</span>,
+  <span class="key">focus</span>: [
+    <span class="str">"{{ state.lang() === 'es' ? 'Full-Stack Dev' : 'Full-Stack Dev' }}"</span>,
+    <span class="str">"{{ state.lang() === 'es' ? 'Análisis de Sistemas' : 'Systems Analysis' }}"</span>,
+    <span class="str">"{{ state.lang() === 'es' ? 'Análisis de Datos' : 'Data Analysis' }}"</span>,
+    <span class="str">"{{ state.lang() === 'es' ? 'Gestión IT' : 'IT Management' }}"</span>
+  ],
+  <span class="key">location</span>: <span class="str">"Banfield, Buenos Aires"</span>,
+  <span class="key">openToWork</span>: <span class="bool">true</span>
+&#125;;<span class="code-cursor" aria-hidden="true"></span></code></pre>
+
+          <div class="code-footer">
+            <span class="deploy-label font-mono">{{ copy.hero.liveDeploysLabel[state.lang()] }}</span>
+            <div class="deploy-links">
+              <a href="https://chatflow-red-social.vercel.app/" target="_blank" rel="noopener noreferrer" class="deploy-pill font-mono">
+                <span class="live-dot"></span>
+                chatflow
+              </a>
+              <a href="https://cineflow-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="deploy-pill font-mono">
+                <span class="live-dot"></span>
+                cineflow
+              </a>
+              <a href="https://dataclean-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="deploy-pill font-mono">
+                <span class="live-dot"></span>
+                dataclean
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- EDITORIAL BOTTOM BAR (ESTILO ADRIA VALE — CIERRA EL 100% DEL HERO) -->
+    <div class="hero-bottom-bar anim-rise delay-6">
+      <a href="#proyectos" class="scroll-cue font-mono">
+        <span>{{ copy.hero.scrollLabel[state.lang()] }}</span>
+        <svg class="scroll-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </svg>
+      </a>
+
+      <div class="discipline-wheel font-mono" aria-live="polite">
+        <span class="wheel-item muted">{{ prevDiscipline() }}</span>
+        @for (idx of [disciplineIndex()]; track idx) {
+          <span class="wheel-item active">{{ activeDiscipline() }}</span>
+        }
+        <span class="wheel-item muted">{{ nextDiscipline() }}</span>
+      </div>
+
+      <span class="works-count font-mono">{{ copy.hero.selectedCount[state.lang()] }}</span>
+    </div>
+  </section>
+
+  <!-- 01. PROYECTOS -->
+  <section id="proyectos" class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="section-index font-mono">{{ copy.sections.projectsIndex }}</span>
+        <h2 class="section-title font-display">{{ copy.sections.projectsTitle[state.lang()] }}</h2>
+        <p class="section-lead">{{ copy.sections.projectsLead[state.lang()] }}</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="state.activeCategory() === cat"
+            (click)="state.setCategory(cat)"
+          >
+            {{ copy.sections.filters[cat][state.lang()] }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of state.filteredProjects(); track project.id) {
+        <article class="project-card">
+          <app-project-preview
+            [projectId]="project.id"
+            [surfaceImage]="project.surfaceImage"
+            [slides]="project.slides"
+            [liveUrl]="project.liveUrl"
+            [lang]="state.lang()"
+          />
+
+          <div class="project-content">
+            <div class="project-top-meta">
+              <span class="category-chip font-mono">{{ project.categoryLabel[state.lang()] }}</span>
+              <div class="meta-right">
+                @if (project.badgeNote) {
+                  <span class="note-chip font-mono">{{ project.badgeNote[state.lang()] }}</span>
+                }
+                <span class="year-chip font-mono">{{ project.year }}</span>
+              </div>
+            </div>
+
+            <h3 class="project-title font-display">{{ project.title }}</h3>
+            <p class="project-subtitle">{{ project.subtitle[state.lang()] }}</p>
+            <p class="project-desc">{{ project.description[state.lang()] }}</p>
+
+            <ul class="project-highlights">
+              @for (item of project.highlights[state.lang()]; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+
+            <div class="stack-row">
+              @for (tech of project.stack; track tech) {
+                <span class="tech-tag font-mono">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="project-links">
+              @if (project.liveUrl) {
+                <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="link-btn primary">
+                  <span>{{ copy.sections.liveDemo[state.lang()] }}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              }
+              @if (project.repoUrl) {
+                <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer" class="link-btn secondary">
+                  <span>{{ copy.sections.sourceCode[state.lang()] }}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- 02. STACK Y COMPETENCIAS -->
+  <section id="stack" class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="section-index font-mono">{{ copy.sections.stackIndex }}</span>
+        <h2 class="section-title font-display">{{ copy.sections.stackTitle[state.lang()] }}</h2>
+        <p class="section-lead">{{ copy.sections.stackLead[state.lang()] }}</p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      @for (group of stackGroups; track group.index) {
+        <div class="stack-card">
+          <div class="stack-card-head">
+            <span class="stack-num font-mono">{{ group.index }}</span>
+            <h3 class="stack-card-title font-display">{{ group.title[state.lang()] }}</h3>
+          </div>
+          <div class="skill-tiles">
+            @for (item of group.items; track item.label) {
+              <div class="skill-tile">
+                @if (item.iconUrl) {
+                  <img
+                    [src]="item.iconUrl"
+                    [alt]="item.label"
+                    class="skill-logo"
+                    [class.invert-dark]="item.invertInDark"
+                    loading="lazy"
+                  />
+                } @else {
+                  <span class="skill-svg" aria-hidden="true">
+                    @switch (item.customIcon) {
+                      @case ('pwa') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="m9 11 2 2 4-4"/></svg>
+                      }
+                      @case ('chart') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-7"/></svg>
+                      }
+                      @case ('jwt') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      }
+                      @case ('cloud') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                      }
+                      @case ('uml') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4h11V8"/><path d="M12 12v4"/></svg>
+                      }
+                      @case ('patterns') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                      }
+                      @case ('ddd') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5"/><path d="M12 16v5"/></svg>
+                      }
+                      @case ('requirements') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      }
+                      @case ('management') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg>
+                      }
+                      @case ('finance') {
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                      }
+                    }
+                  </span>
+                }
+                <span class="skill-label font-mono">{{ item.label }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- 03. SOBRE MI Y FORMACION -->
+  <section id="sobre-mi" class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="section-index font-mono">{{ copy.sections.aboutIndex }}</span>
+        <h2 class="section-title font-display">{{ copy.sections.aboutTitle[state.lang()] }}</h2>
+        <p class="section-lead">{{ copy.sections.aboutLead[state.lang()] }}</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-narrative card-surface">
+        @for (paragraph of copy.sections.aboutParagraphs[state.lang()]; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-val font-display">2026</span>
+            <span class="metric-lbl font-mono">UTN-FRA</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val font-display">04</span>
+            <span class="metric-lbl font-mono">{{ state.lang() === 'es' ? 'Áreas IT' : 'IT Tracks' }}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val font-display">SQL + NoSQL</span>
+            <span class="metric-lbl font-mono">Mongo · PG · MySQL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="education-col">
+        <div class="card-surface edu-card">
+          <h3 class="sub-heading font-mono">{{ copy.sections.educationTitle[state.lang()] }}</h3>
+
+          <div class="edu-list">
+            @for (edu of copy.sections.educationItems[state.lang()]; track edu.degree) {
+              <div class="edu-item">
+                <div class="edu-meta font-mono">
+                  <span>{{ edu.period }}</span>
+                  <span class="edu-status">{{ edu.status }}</span>
+                </div>
+                <h4 class="edu-degree font-display">{{ edu.degree }}</h4>
+                <div class="edu-inst">{{ edu.institution }}</div>
+                <p class="edu-detail">{{ edu.detail }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="card-surface lang-card">
+          <h3 class="sub-heading font-mono">{{ copy.sections.languagesTitle[state.lang()] }}</h3>
+          <p class="lang-value">{{ copy.sections.languagesValue[state.lang()] }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. CONTACTO -->
+  <section id="contacto" class="section container reveal">
+    <div class="contact-panel">
+      <span class="section-index font-mono">{{ copy.sections.contactIndex }}</span>
+      <h2 class="contact-title font-display">{{ copy.sections.contactTitle[state.lang()] }}</h2>
+      <p class="contact-lead">{{ copy.sections.contactLead[state.lang()] }}</p>
+
+      <div class="contact-actions">
+        <a [href]="'mailto:' + profile.email" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Gmail</span>
+        </a>
+
+        <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a [href]="profile.github" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a [href]="profile.whatsapp" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.51 2 2.02 6.489 2.02 12.01c0 1.766.462 3.49 1.339 5.008L2 22l5.107-1.338a9.975 9.975 0 0 0 4.924 1.298h.004c5.52 0 10.01-4.489 10.01-10.01C22.045 6.428 17.552 2 12.031 2zm5.814 14.122c-.246.693-1.43 1.326-1.976 1.404-.503.073-1.142.104-1.846-.119-.426-.135-.972-.316-1.67-.617-2.94-1.27-4.86-4.234-5.007-4.43-.146-.195-1.196-1.59-1.196-3.034 0-1.444.756-2.154 1.025-2.448.269-.293.586-.367.781-.367.195 0 .391.002.562.01.18.009.422-.068.66.504.244.587.83 2.028.903 2.174.073.147.122.318.024.513-.097.195-.146.317-.293.488-.146.171-.308.382-.439.513-.147.146-.3.305-.129.598.171.293.76 1.253 1.632 2.03 1.121.999 2.066 1.309 2.359 1.456.293.146.464.122.635-.073.171-.196.733-.855.928-1.148.195-.293.391-.244.66-.147.268.098 1.709.806 2.002.952.293.147.488.22.562.342.073.122.073.708-.173 1.401z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="contact-cv-row">
+        <a [href]="state.activeCvUrl()" download class="btn-cv">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg>
+          <span>{{ copy.hero.ctaCv[state.lang()] }}</span>
+        </a>
+
+        <a [href]="state.alternateCvUrl()" download class="alt-cv-link font-mono">
+          {{ copy.hero.ctaOtherCv[state.lang()] }}
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <span class="font-mono">© {{ currentYear }} {{ profile.name }}</span>
+  <span class="font-mono">{{ copy.footer.builtWith[state.lang()] }}</span>
+</footer>
